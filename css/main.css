@@ -1,0 +1,181 @@
+/* ==========================================================
+   main.css — fondasi: reset, tipografi, layout, tombol dasar
+   ========================================================== */
+
+:root {
+  /* Font */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* Ukuran teks (fluid) */
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --fs-h1: clamp(2.5rem, 1.8rem + 4vw, 4.75rem);
+
+  /* Jarak */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  /* Bentuk */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 8px 30px var(--shadow-color);
+
+  /* Layout */
+  --container: 1120px;
+  --nav-height: 72px;
+  --transition: 0.25s ease;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  transition: background var(--transition), color var(--transition);
+}
+
+img, svg, video { max-width: 100%; display: block; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--link); }
+button { font: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Aksesibilitas ---------- */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+}
+.skip-link:focus { top: var(--space-2); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--space-6); }
+.section--alt { background: var(--bg-alt); }
+
+.section__header { margin-bottom: var(--space-4); }
+
+.eyebrow {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+/* Penanda "bagian ini belum dibangun" (dihapus bertahap) */
+.placeholder-note {
+  padding: var(--space-3);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition),
+              transform var(--transition), border-color var(--transition);
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:hover { background: var(--accent-hover); }
+
+.btn--outline { border-color: var(--accent); color: var(--link); background: transparent; }
+.btn--outline:hover { background: var(--soft); }
+
+/* ---------- Hero (sementara; didesain ulang di Phase 1b) ---------- */
+.hero {
+  min-height: 80vh;
+  display: grid;
+  align-items: center;
+  padding-block: var(--space-6);
+}
+.hero__greeting { color: var(--accent); font-weight: 600; }
+.hero__name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  line-height: 1.05;
+  font-weight: 600;
+  margin-block: var(--space-1) var(--space-2);
+}
+.hero__role { font-size: var(--fs-lg); font-weight: 600; }
+.hero__tagline {
+  max-width: 52ch;
+  margin-block: var(--space-2) var(--space-3);
+  color: var(--text-muted);
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* ---------- Footer sementara ---------- */
+.site-footer {
+  padding-block: var(--space-4);
+  background: var(--brand-deep);
+  color: var(--brand-ivory);
+  text-align: center;
+  font-size: var(--fs-sm);
+}

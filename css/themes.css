@@ -1,0 +1,54 @@
+/* ==========================================================
+   themes.css — semua warna ada di sini (light & dark)
+   Komponen lain hanya memakai nama variabel, bukan kode warna.
+   ========================================================== */
+
+/* Warna brand (tetap sama di kedua mode) */
+:root {
+  --brand-primary: #781F35;
+  --brand-deep: #481522;
+  --brand-ivory: #FAF7F2;
+  --brand-blush: #E8C5CC;
+  --brand-charcoal: #292526;
+  --brand-taupe: #8C7C7D;
+  --brand-white: #FFFFFF;
+}
+
+/* LIGHT MODE (default) */
+:root,
+[data-theme="light"] {
+  --bg: var(--brand-ivory);
+  --bg-alt: #F3ECE4;
+  --surface: var(--brand-white);
+  --text: var(--brand-charcoal);
+  --text-muted: #6B5F60;
+  --text-subtle: var(--brand-taupe);
+  --accent: var(--brand-primary);
+  --accent-hover: var(--brand-deep);
+  --on-accent: var(--brand-white);
+  --link: var(--brand-primary);
+  --soft: var(--brand-blush);
+  --border: rgba(41, 37, 38, 0.12);
+  --shadow-color: rgba(72, 21, 34, 0.12);
+  --focus-ring: var(--brand-primary);
+  color-scheme: light;
+}
+
+/* DARK MODE */
+[data-theme="dark"] {
+  --bg: #1A0E12;
+  --bg-alt: #22131A;
+  --surface: #2A1820;
+  --text: #F4EEE8;
+  --text-muted: #C2B2B5;
+  --text-subtle: #9A8A8D;
+  --accent: #9B2D4B;
+  --accent-hover: #B63A5B;
+  --on-accent: var(--brand-white);
+  --link: var(--brand-blush);
+  --soft: #3D1E29;
+  --border: rgba(244, 238, 232, 0.14);
+  --shadow-color: rgba(0, 0, 0, 0.45);
+  --focus-ring: var(--brand-blush);
+  color-scheme: dark;
+}

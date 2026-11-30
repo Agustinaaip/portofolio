@@ -1,0 +1,22 @@
+/* responsive.css — tablet & mobile */
+@media (max-width: 900px) {
+  .hero__grid, .about { grid-template-columns: 1fr; }
+  .hero__photo-wrap { order: -1; width: min(70%, 280px); }
+  .hero__vertical { display: none; }
+  .nav__toggle { display: grid; }
+  .nav__menu {
+    position: fixed; top: var(--nav-height); left: 0; right: 0; flex-direction: column; gap: .2rem;
+    padding: 1rem 1.25rem 1.5rem; background: var(--bg); border-bottom: 1px solid var(--border);
+    transform: translateY(-120%); visibility: hidden; transition: transform var(--transition), visibility var(--transition);
+  }
+  .nav__menu.is-open { transform: none; visibility: visible; }
+  .nav__link { padding: .8rem 1rem; font-size: var(--fs-base); }
+}
+@media (max-width: 600px) {
+  .section { padding-block: var(--space-5); }
+  .project-grid, .cert-grid { grid-template-columns: 1fr; }
+  .modal__body { padding: var(--space-3); }
+  .hero__actions .btn { flex: 1 1 100%; justify-content: center; }
+  .timeline { padding-left: 1.25rem; }
+  .timeline__item::before { left: calc(-1.25rem - 8px); }
+}

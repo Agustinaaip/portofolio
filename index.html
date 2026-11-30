@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agustina Inka Putri | Lulusan Teknik Informatika &amp; Calon Profesional IT</title>
+  <meta name="description" content="Portofolio Agustina Inka Putri, lulusan Teknik Informatika dengan pengalaman di pengembangan web, machine learning, pengelolaan data, dan media kreatif." />
+  <meta name="theme-color" content="#781F35" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agustina Inka Putri | Portofolio" />
+  <meta property="og:description" content="Membangun pengalaman digital lewat teknologi dan kreativitas." />
+  <!-- Setelah deploy, tambahkan: <meta property="og:image" content="https://DOMAINMU/assets/images/og-image.jpg" /> -->
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <script src="./js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navigasi utama">
+      <a class="logo" href="#home" aria-label="AIP — kembali ke atas"><span data-bind="profile.initials"></span></a>
+      <ul class="nav__menu" id="navMenu">
+        <li><a class="nav__link" href="#home">Beranda</a></li>
+        <li><a class="nav__link" href="#about">Tentang</a></li>
+        <li><a class="nav__link" href="#experience">Pengalaman</a></li>
+        <li><a class="nav__link" href="#education">Pendidikan</a></li>
+        <li><a class="nav__link" href="#projects">Proyek</a></li>
+        <li><a class="nav__link" href="#skills">Keahlian</a></li>
+        <li><a class="nav__link" href="#contact">Kontak</a></li>
+      </ul>
+      <div class="nav__tools">
+        <button class="btn btn--outline btn--sm" id="installBtn" hidden>Pasang aplikasi</button>
+        <button class="icon-btn" id="themeToggle" aria-label="Ganti ke mode gelap" aria-pressed="false">☾</button>
+        <button class="icon-btn nav__toggle" id="navToggle" aria-label="Buka/tutup menu" aria-expanded="false" aria-controls="navMenu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="hero__greeting" data-bind="profile.greeting"></p>
+          <h1 class="hero__name" data-bind="profile.fullName"></h1>
+          <p class="hero__role" data-bind="profile.title"></p>
+          <p class="hero__tagline" data-bind="profile.tagline"></p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">Lihat Karya Saya</a>
+            <a class="btn btn--outline" id="cvBtn" href="./assets/documents/cv.pdf" download>Unduh CV</a>
+          </div>
+          <div class="socials" id="heroSocials" aria-label="Media sosial"></div>
+        </div>
+        <div class="hero__photo-wrap">
+          <img class="hero__photo" id="heroPhoto" src="" alt="" width="360" height="450" />
+          <span class="hero__vertical" aria-hidden="true">PORTOFOLIO</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section--alt">
+      <div class="container">
+        <header class="section__header"><span class="eyebrow">Tentang Saya</span><h2 class="section__title">Ringkasan Profesional</h2></header>
+        <div class="about"><div class="about__text" id="aboutText"></div><div class="highlights" id="aboutHighlights"></div></div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section__header"><span class="eyebrow">Pengalaman</span><h2 class="section__title">Pengalaman &amp; Kegiatan</h2></header>
+        <div class="timeline" id="experienceList"></div>
+      </div>
+    </section>
+
+    <section id="education" class="section section--alt">
+      <div class="container">
+        <header class="section__header"><span class="eyebrow">Pendidikan</span><h2 class="section__title">Latar Belakang Akademik</h2></header>
+        <div class="timeline" id="educationList"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section__header"><span class="eyebrow">Proyek</span><h2 class="section__title">Karya Pilihan</h2></header>
+        <div class="filters" id="projectFilters" role="group" aria-label="Filter proyek"></div>
+        <div class="project-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section id="skills" class="section section--alt">
+      <div class="container">
+        <header class="section__header"><span class="eyebrow">Keahlian</span><h2 class="section__title">Keahlian &amp; Perangkat</h2></header>
+        <div class="skill-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <section id="creative" class="section">
+      <div class="container">
+        <header class="section__header"><span class="eyebrow">Sudut Kreatif</span><h2 class="section__title">Di Balik Kode</h2><p class="creative__intro" id="creativeIntro"></p></header>
+        <div class="creative-grid" id="creativeGrid"></div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section section--alt">
+      <div class="container">
+        <header class="section__header"><span class="eyebrow">Sertifikasi</span><h2 class="section__title">Sertifikasi &amp; Pencapaian</h2></header>
+        <div id="certGroups"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact">
+        <header class="section__header"><span class="eyebrow">Kontak</span><h2 class="section__title">Mari Terhubung</h2></header>
+        <p class="contact__closing" id="contactClosing"></p>
+        <div class="contact__actions" id="contactActions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong data-bind="profile.fullName"></strong></p>
+      <p data-bind="profile.tagline"></p>
+      <div class="socials" id="footerSocials"></div>
+      <nav class="footer__links" aria-label="Bagian lainnya"><a href="#creative">Sudut Kreatif</a><a href="#certifications">Sertifikasi</a></nav>
+      <p>© <span id="year"></span> <span data-bind="profile.fullName"></span></p>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" id="backToTop" aria-label="Kembali ke atas">↑</button>
+  <div class="offline-banner" id="offlineBanner" role="status" hidden>Kamu sedang offline — menampilkan versi tersimpan. Tautan eksternal mungkin tidak bisa dibuka.</div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
